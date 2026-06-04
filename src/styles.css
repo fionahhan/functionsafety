@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf9f6;
+  --bg-warm: #f5f3ef;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --border: #e0ddd5;
+  --border-light: #eee;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ASIL 标签 */
+.asil-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.asil-tag:hover {
+  border-color: #c0bbb3;
+}
+
+.asil-tag.active {
+  background: #1a1a1a;
+  color: white;
+  border-color: #1a1a1a;
+}
+
+/* 诊断覆盖率徽章 */
+.dc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.dc-badge.low {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.dc-badge.medium {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.dc-badge.high {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* 维度卡片 */
+.dim-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.dim-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-color: #c8c3bb;
+}
+
+/* 机制项 */
+.mechanism-row {
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.1s;
+}
+
+.mechanism-row:last-child {
+  border-bottom: none;
+}
+
+.mechanism-row:hover {
+  background: #fafaf9;
+}
+
+/* 避坑卡片 */
+.pitfall-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  transition: box-shadow 0.15s;
+}
+
+.pitfall-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* 展开/收起动画 */
+.expand-content {
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+/* 标准引用标签 */
+.ref-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: 'SF Mono', monospace;
+  background: var(--bg-warm);
+  color: var(--text-muted);
+}
